@@ -1,5 +1,8 @@
 # Cube Sorting Using Unity & MATLAB Computer Vision
 
+[![Validate Repository](https://github.com/tathagata48/cube_sorting_using_unity_matlab_cv/actions/workflows/validate.yml/badge.svg)](https://github.com/tathagata48/cube_sorting_using_unity_matlab_cv/actions/workflows/validate.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/tathagata48/cube_sorting_using_unity_matlab_cv/blob/main/LICENSE)
+
 A robotic arm simulation project that uses the **Faze4 robotic arm** in Unity as a virtual environment, with **MATLAB** handling real-time color detection via computer vision and inverse kinematics via the Robotics Toolbox.
 
 ## Demo

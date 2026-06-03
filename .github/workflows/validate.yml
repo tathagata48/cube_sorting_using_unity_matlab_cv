@@ -1,0 +1,56 @@
+name: Validate Repository
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    name: Check project structure
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify required files exist
+        run: |
+          echo "Checking required project files..."
+          files=(
+            "README.md"
+            "LICENSE"
+            ".gitignore"
+            "Faze4-Robotic-arm-simulator-main/MatlabProject/Part3.m"
+            "Faze4-Robotic-arm-simulator-main/MatlabProject/Part4.m"
+            "Faze4-Robotic-arm-simulator-main/MatlabProject/color_check.m"
+            "Faze4-Robotic-arm-simulator-main/MatlabProject/TCPInit.m"
+            "Faze4-Robotic-arm-simulator-main/UnityProject/Assets/scripts/Server.cs"
+            "Faze4-Robotic-arm-simulator-main/UnityProject/Packages/manifest.json"
+          )
+          for f in "${files[@]}"; do
+            if [ -f "$f" ]; then
+              echo "  PASS  $f"
+            else
+              echo "  FAIL  $f (missing)"
+              exit 1
+            fi
+          done
+          echo "All required files present."
+
+      - name: Check MATLAB script syntax (basic)
+        run: |
+          echo "Checking MATLAB files for common issues..."
+          for f in Faze4-Robotic-arm-simulator-main/MatlabProject/*.m; do
+            if grep -qP '\r' "$f"; then
+              echo "  WARN  $f contains Windows line endings"
+            else
+              echo "  OK    $f"
+            fi
+          done
+
+      - name: Check Unity project version
+        run: |
+          version_file="Faze4-Robotic-arm-simulator-main/UnityProject/ProjectSettings/ProjectVersion.txt"
+          echo "Unity version: $(cat $version_file)"
