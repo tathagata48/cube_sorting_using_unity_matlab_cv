@@ -5,6 +5,10 @@
 
 A robotic arm simulation project that uses the **Faze4 robotic arm** in Unity as a virtual environment, with **MATLAB** handling real-time color detection via computer vision and inverse kinematics via the Robotics Toolbox.
 
+## Demo
+
+![Demo](demo_gif.gif)
+
 ## Overview
 
 The system works as a closed loop:
