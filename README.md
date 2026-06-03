@@ -2,6 +2,14 @@
 
 A robotic arm simulation project that uses the **Faze4 robotic arm** in Unity as a virtual environment, with **MATLAB** handling real-time color detection via computer vision and inverse kinematics via the Robotics Toolbox.
 
+## Demo
+
+**Part 4 — Conveyor belt sorting (red / green / blue cubes):**
+![Conveyor belt sorting demo](https://user-images.githubusercontent.com/34764174/201480908-ae95fb9e-c0ef-47ee-b1b2-28e55a3c4c4b.png)
+
+**Part 3 — Static scene color detection and pick-and-place:**
+![Color detection and sorting](https://user-images.githubusercontent.com/34764174/198833470-8e1203ee-ea53-416a-8bc5-0e5ead3057a5.png)
+
 ## Overview
 
 The system works as a closed loop:
